@@ -1,0 +1,81 @@
+// the class  is the blue print and the objects are created by using the class
+// the class contains the properties of an object 
+
+//A constructor is a special member of a class used to initialize an object when it is created.
+//Important rules:
+//- Its name must be the same as the class name.
+//- It has no return type, not even void.
+//- It is called when an object is created using new.
+//- Constructors can be overloaded.
+//- Constructors are not inherited by subclasses.
+//Having multiple constructors with different parameter lists is called constructor overloading.
+//If you do not declare any constructor, Java provides a default no-argument constructor.
+//Important: if you declare your own constructor, Java does not automatically provide that default constructor.
+
+//Inheritance allows one class to acquire accessible fields and methods from another class.
+//Single	    One child inherits from one parent.
+//Multilevel	A class inherits from a class that inherits from another class.
+//Hierarchical	Multiple child classes inherit from one parent.
+//Multiple	    One class inherits from multiple parents. Java does not support this through classes, but similar behavior can be achieved using interfaces.
+
+//Polymorphism means "many forms." In Java, the same method name or reference can represent different behaviors.
+//There are two important types.
+//A. Compile-time polymorphism — Method overloading
+//The same class contains multiple methods with the same name but different parameter lists.
+//B. Runtime polymorphism — method overriding
+//A child class provides its own implementation of an inherited method.
+//Method overriding means a child class provides its own implementation of a method that is already defined in its parent class.
+//The child class wants to perform the same operation in a different way.
+//So, the child class writes the same method again with its own implementation.
+//The most important concept
+//Case 1: Parent p = new Child();
+//Parent reference + Child object
+//Output: Child
+//
+//Case 2: Parent p = new Parent();
+//Parent reference + Parent object
+//Output: Parent
+//
+//Case 3: Child c = new Child();
+//Child reference + Child object
+//Output: Child
+
+//Abstraction means hiding unnecessary implementation details and exposing only the essential functionality.
+//In Java, abstraction is commonly achieved through abstract classes and interfaces.
+
+//In Java, an interface is a blueprint that tells a class what methods it must provide.
+//Why do we use interfaces?
+//-To achieve abstraction
+//-To achieve loose coupling
+//-To support multiple inheritance of type
+//Important rules of interfaces
+//Keyword-------------	Use interface to declare an interface.
+//Implementation------	A class uses implements to implement an interface.
+//Methods-------------	Ordinary abstract methods have no method body.
+//Variables-----------	Interface fields are implicitly public static final constants.
+//Objects-------------	You cannot directly create an object of an interface.
+//Multiple interfaces--	A class can implement multiple interfaces.
+//Method access--------	Implemented abstract methods must be public.
+
+//Encapsulation in Java is the object-oriented principle of bundling data and methods within a class while restricting direct access to the data, typically using private fields and public getter and setter methods.
+
+//A lambda expression is a shorter way to provide an implementation of a functional interface.
+
+//The Stream API helps us process collections of data using operations such as filtering, mapping, sorting, and counting.
+
+//What is IoC?
+//IoC stands for Inversion of Control.
+//It means transferring the responsibility of creating and managing objects from your application classes to an external framework or container.
+//In Spring:
+//- You create your classes.
+//- Spring creates their objects.
+//- Spring manages those objects.
+//- Spring provides the required objects to other classes.
+
+//A dependency is an object that another class needs to perform its work.
+
+//Spring creates objects and injects dependencies through Spring Container 
+
+//EmployeeService service = new EmployeeService();
+//This is an ordinary Java object created manually.
+//But when Spring creates and manages an EmployeeService object, it becomes a Spring Bean.

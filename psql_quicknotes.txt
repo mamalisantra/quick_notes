@@ -1,0 +1,188 @@
+--A database is a place where we store and manage data in an organized way.
+
+--A relational database stores data in tables and establishes relationships between those tables.
+
+--SQL = Structured Query Language
+
+--SQL is used to communicate with a relational database and SQL is mainly used for four basic CRUD operations Create/read/update/delete data.
+
+--Aggregate function means a SQL function that takes multiple rows of data and returns one single result.--- count() , max() , min() , avg() , sum() GROUP BY is commonly used with aggregate functions.
+
+--WHERE filters individual rows. HAVING filters groups.
+
+--WHERE → filters rows before grouping. HAVING → filters groups after grouping
+
+--INNER JOIN returns only matching records from both tables.
+
+--Left JOIN returns all records from the left table and matching records from the right table
+
+--Right join returns all records from the right table and matching records from the left table
+
+--Normalization means Reduce duplicate data and organize data properly.
+
+--select from JOIN on where GROUP by having ORDER by LIMIT;
+
+--LIMIT is used to specify how many rows you want to get in the result.
+
+--is not null and is null
+
+--create table 
+create table student_details (
+   sno serial,
+   student_id Integer primary key,
+   student_name varchar(100),
+   student_gender varchar(100),
+   student_gmail varchar(100),
+   is_gradutaed boolean,
+   student_age Integer,
+   student_mobile_no varchar(100),
+   inserted_by varchar(100),
+   insert_time TIMESTAMP DEFAULT NOW()
+)
+
+
+--delete table
+drop table student_details
+
+
+--modify table columns keys
+alter table student_details 
+drop column student_age
+
+alter table student_details
+add column student_age integer
+
+alter table student_details 
+alter column insert_time set default now()
+
+
+--select 
+select * from student_details sd 
+
+select student_id,student_name,student_age from student_details sd 
+
+
+--insert values
+insert into student_details (student_id,student_name,student_gender,student_gmail,is_gradutaed,student_age,student_mobile_no,inserted_by)
+values
+(1007,'Naandu','F','nandu@gmail.com',false,20,'8500202345','nandu'),
+(1008,'John','M','john@gmail.com',false,22,'8500202346','john')
+
+
+--update
+update student_details sd set student_age=23
+
+update student_details sd set student_age =19 where sd.student_id =1004
+
+
+--delete
+delete from student_details 
+delete from student_details where student_id=1002
+
+
+--where condition
+select sd.student_name , student_age from student_details sd where sd.student_age = 23
+
+select sd.student_name , student_age from student_details sd where sd.student_age <> 23
+
+select sd.student_name , student_age from student_details sd where sd.student_age = 23 or sd.student_age =19
+
+select sd.student_name , student_age from student_details sd where sd.student_age > 20 and sd.student_age <24
+
+select sd.student_name , student_age from student_details sd where sd.student_age in(23,19)
+
+
+--order by 
+select sd.student_name ,sd.student_age  from student_details sd order by student_age desc
+
+select sd.student_name ,sd.student_age  from student_details sd order by student_age asc
+
+
+
+--count
+select count(*) from student_details
+
+
+--sum
+select sum(sd.student_id )  from student_details sd 
+
+
+--avg
+select avg(student_id) from student_details
+
+
+--max
+select max(student_id) from student_details
+
+
+--min
+select min(student_id) from student_details sd 
+
+
+
+--Filtering and sorting
+--where
+select * from course_details cd where cd.course_id =10
+
+--and
+select * from student_details sd where sd.student_age >20 and sd.student_age <25
+
+--or
+select * from student_details sd  where sd.student_name='John' or sd.student_name ='Ram'
+
+--in(just like or)
+select * from student_details sd where sd.student_name in('John','Ram')
+
+--between (instead of and)
+select * from student_details sd where sd.student_age between 20 and 25
+
+--like
+select * from  student_details sd  where sd.student_name like 'N%' --starts with N and ends with anything
+
+select * from student_details sd where sd.student_name like '%hn'  --starts with anything and ends with hn
+
+select * from student_details sd where sd.student_name like '%an%' --having an
+
+
+
+--group by
+select student_age,count(*) from student_details sd group by sd.student_age 
+
+select student_age,count(*) from student_details sd where sd.student_age =23 group by sd.student_age   --- crt approach
+
+
+--having
+select student_age,count(*) from student_details sd  group by  sd.student_age having sd.student_age =23 ----wrong approach
+
+select student_age,count(*) from student_details sd  group by  sd.student_age having count(*) > 1
+
+
+--WHERE vs HAVING
+select sd.student_age ,count(*) from student_details sd where sd.student_gender ='M' group by sd.student_age  having count(*) >0 order by sd.student_age  asc
+
+
+--inner join
+select sd.student_name,sd.student_age,cd.course_name
+from student_details sd 
+inner join course_details cd 
+on sd.course_id =cd.course_id 
+
+
+--left join 
+select sd.student_name,sd.student_age,cd.course_name
+from student_details sd 
+left join course_details cd 
+on sd.course_id =cd.course_id 
+
+
+--right join 
+select sd.student_name,sd.student_age,cd.course_name
+from student_details sd 
+right join course_details cd 
+on sd.course_id =cd.course_id 
+
+
+--limit 
+select * from student_details sd limit 5
+
+
