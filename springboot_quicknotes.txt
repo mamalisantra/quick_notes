@@ -1,0 +1,2 @@
+inversion of control---> IOC is a design principle in spring where the responsibility of creating objects and managing them is given to the spring frame work instead of the programmer.
+
