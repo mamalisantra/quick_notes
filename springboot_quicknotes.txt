@@ -1,2 +1,166 @@
-inversion of control---> IOC is a design principle in spring where the responsibility of creating objects and managing them is given to the spring frame work instead of the programmer.
 
+************** creating spring boot project **************
+file----> new--------> spring starter project--->
+name : my-project-backend (lower case with hyphens)
+type :Maven
+Dependencies:
+Lombok,
+Postgre sql driver,
+spring boot dev tools,
+spring data jpa,
+spring security,
+spring web
+
+************* creating files********************
+Project Name-------->lower case with hyphens (my-project)(kebab-case)
+package Name--------->lower case (com.example)
+creating package
+     src/main/java---->right click------->package----->com.example.controller
+     src/main/java---->right click------->package----->com.example.repo
+class names---------> pascal case 
+method names-------->camel case
+variables----------->camel case
+constants----------->upper snake case
+data base table-----> lower snake case
+table columns------->lower snake case
+api url-------------> lower case with hyphen(kebab-case)
+
+
+entity-------->Class --pascal case
+repo---------->Interface --pascal case
+controller---->Class --pascal case
+service------->Interface --pascal case
+serviceImpl--->Class --pascal case
+reqBody------->Class --pascal case
+
+
+window----> show view---> project explorer
+
+
+**********diff between entity and dto************
+What is a ENTITY?
+mapped to db table
+Knows about:
+Table name
+Column names
+Auto IDs
+@UpdateTimestamp
+❌ Entity should NOT be exposed directly to client
+
+What is a DTO?
+👉 DTO = Data Transfer Object
+DTO is used to:
+Send data to UI
+Receive data from UI
+Hide DB internals
+DTO has:
+Only required fields
+No DB annotations
+Clean & safe structure
+
+
+in table creation take timestamp and no need to take it in entity
+when sno is not primary key ---create sno in table no need to take it in entity
+PostgreSQL table – tells the database how to generate sno.
+Java Entity – tells JPA/Hibernate how the database generates sno.
+
+jdbc:postgresql://nidhi-development.cluster-cxk6bpizs4jb.ap-south-1.rds.amazonaws.com:3306/braou_dev
+Connected by :Host
+Host         :nidhi-development.cluster-cxk6bpizs4jb.ap-south-1.rds.amazonaws.com
+Port         :3306
+Database     :braou_dev
+
+
+Connected by:url
+url  : jdbc:postgresql://nidhi-development.cluster-cxk6bpizs4jb.ap-south-1.rds.amazonaws.com:3306/braou_dev
+
+
+restore --- terminal and console
+windows----show view--------project explorer
+
+file----import-----existing maven projects------Browse
+
+CREATE TABLE student_details (
+    sno SERIAL PRIMARY KEY,
+    student_name VARCHAR(100),
+    course_id INT NOT NULL,
+    insert_time TIMESTAMP DEFAULT NOW(),
+    insert_ip VARCHAR(50),
+    insert_by VARCHAR(100)
+);
+
+alter table student_details
+add column student_age varchar(100),
+drop column if exists student_age,
+
+
+package com.apcfss.studentmigration.entities;
+
+import org.hibernate.annotations.UpdateTimestamp;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.Setter;
+
+@Entity
+@Setter
+@Table(name = "affl_ffca_insp_uploads")
+public class AfflFfcaInspUploadsEntity  {
+
+	    @Id
+	    @GeneratedValue(strategy = GenerationType.IDENTITY)
+	    @Column(name = "sno", nullable = false)
+	    private Integer sno;
+
+	    @Column(name = "coll_code")
+	    private String collCode;
+
+	    @Column(name = "ac_year")
+	    private String acYear;
+
+	    @Column(name = "doc_descrption")
+	    private String docDescription;
+
+	    @Column(name = "doc_uploading_date")
+	    private String docUploadingDate;
+
+	    @Column(name = "doc_uploading")
+	    private String docUploading;
+
+	    @Column(name = "created_ip")
+	    private String createdIp;
+
+	    @UpdateTimestamp
+	    @Column(name = "created_time")
+	    private String createdTime;
+
+	    @Column(name = "created_by")
+	    private String createdBy;
+	    
+}
+
+
+
+
+
+
+
+inversion of control---> Inversion of Control means giving the responsibility of creating and managing objects to the Spring container instead of creating objects manually.
+
+Dependency Injection
+Types of Dependency Injection--->
+Constructor Injection (Recommended)
+Setter Injection
+Field Injection
+
+
+Application Context
+Bean factory
+All the ojects are called beans
+and we get the beans from the beans factory or Application Context
+
+pom.xml
