@@ -1,7 +1,7 @@
 // the class  is the blue print and the objects are created by using the class
 // the class contains the properties of an object 
 
-//A constructor is a special member of a class used to initialize an object when it is created.
+//A constructor is a special member of a class used to initialize an object when it is created. 
 //Important rules:
 //- Its name must be the same as the class name.
 //- It has no return type, not even void.
