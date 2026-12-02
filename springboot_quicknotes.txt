@@ -59,10 +59,23 @@ No DB annotations
 Clean & safe structure
 
 
-in table creation take timestamp and no need to take it in entity
-when sno is not primary key ---create sno in table no need to take it in entity
 PostgreSQL table – tells the database how to generate sno.
 Java Entity – tells JPA/Hibernate how the database generates sno.
+CREATE TABLE table_name (
+    sno serial 
+    updated_time TIMESTAMP
+);
+import java.time.LocalDateTime;
+import org.hibernate.annotations.UpdateTimestamp;
+@UpdateTimestamp
+    @Column(name = "updated_time")
+    private LocalDateTime updatedTime;
+    
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name="sno")
+    private Integer sno
+
+
 
 jdbc:postgresql://nidhi-development.cluster-cxk6bpizs4jb.ap-south-1.rds.amazonaws.com:3306/braou_dev
 Connected by :Host
@@ -75,78 +88,10 @@ Connected by:url
 url  : jdbc:postgresql://nidhi-development.cluster-cxk6bpizs4jb.ap-south-1.rds.amazonaws.com:3306/braou_dev
 
 
-restore --- terminal and console
+restore .
 windows----show view--------project explorer
 
 file----import-----existing maven projects------Browse
-
-CREATE TABLE student_details (
-    sno SERIAL PRIMARY KEY,
-    student_name VARCHAR(100),
-    course_id INT NOT NULL,
-    insert_time TIMESTAMP DEFAULT NOW(),
-    insert_ip VARCHAR(50),
-    insert_by VARCHAR(100)
-);
-
-alter table student_details
-add column student_age varchar(100),
-drop column if exists student_age,
-
-
-package com.apcfss.studentmigration.entities;
-
-import org.hibernate.annotations.UpdateTimestamp;
-
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import lombok.Setter;
-
-@Entity
-@Setter
-@Table(name = "affl_ffca_insp_uploads")
-public class AfflFfcaInspUploadsEntity  {
-
-	    @Id
-	    @GeneratedValue(strategy = GenerationType.IDENTITY)
-	    @Column(name = "sno", nullable = false)
-	    private Integer sno;
-
-	    @Column(name = "coll_code")
-	    private String collCode;
-
-	    @Column(name = "ac_year")
-	    private String acYear;
-
-	    @Column(name = "doc_descrption")
-	    private String docDescription;
-
-	    @Column(name = "doc_uploading_date")
-	    private String docUploadingDate;
-
-	    @Column(name = "doc_uploading")
-	    private String docUploading;
-
-	    @Column(name = "created_ip")
-	    private String createdIp;
-
-	    @UpdateTimestamp
-	    @Column(name = "created_time")
-	    private String createdTime;
-
-	    @Column(name = "created_by")
-	    private String createdBy;
-	    
-}
-
-
-
-
-
 
 
 inversion of control---> Inversion of Control means giving the responsibility of creating and managing objects to the Spring container instead of creating objects manually.
